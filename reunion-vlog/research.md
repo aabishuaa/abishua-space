@@ -15,9 +15,9 @@ The summaries also blended several pages together, so each link is the closest m
 | Zoom on the punchline | Emma Chamberlain has described zooming in when there is a punchline ([Artlist][artlist], [Highsnobiety][high], [breakdown of the zoom cuts][recapio]) | Koala, "delicioso", the candle label, the packaging photo |
 | Hold the pause | Silence after a joke gives people time to get it ([Descript][descript], [comic timing][wiki]) | The stare after "is it?", the hold on the packaging |
 | Stop the music | A sudden stop is stronger for comedy than continuous music ([AIR][air]) | Six jokes land in plain room sound, including the candle label, "a one" and "delicioso" |
-| Don't explain the joke | A pause already says "that just happened"; captions should not explain it ([deadpan vlog format][hookmafia]) | "my turn" and "it is awful" were cut for this reason |
+| Don't explain the joke | A pause already says "that just happened"; captions should not explain it ([deadpan vlog format][hookmafia]) | Extra lines such as "my turn" were cut for this reason |
 | Keep the mistakes | Imperfections are part of the style ([Highsnobiety][high], [Tubefilter][tube]) | Failed photos, the whip pan, motion blur |
-| Cut the dead air | Remove "umm" and empty space ([Totally Dublin][dublin], [Obsbot][obsbot]) | Jump cuts inside sentences; the lid clip goes from 62 seconds to 6 |
+| Cut the dead air | Remove "umm" and empty space ([Totally Dublin][dublin], [Obsbot][obsbot]) | Used lightly. The first version cut every pause and felt rushed, so most pauses are back; the lid clip still goes from 62 seconds to 10 |
 | Real over cinematic | Viewers want real life; heavy colour grading is unnecessary ([Obsbot][obsbot], [Totally Dublin][dublin]) | Light colour correction only |
 | Fast clips of small moments | "Minivlogs" string together short clips of daily life ([Fun Japan][funjapan]) | Photo burst and the ending |
 | Photo dump | Unedited photos in sequence ([ContentStudio][contentstudio], [Later][later]) | The four-photo attempt, the goodbye |
@@ -28,6 +28,7 @@ The summaries also blended several pages together, so each link is the closest m
 
 - **Meme sound effects.** Devices that are everywhere turn into cliche ([Bustle][bustle]), and one trend article put the
   life of a popular sound at a few days.
+- **Constant fast cutting.** Common retention advice, tried in the first version. Letting whole takes run was funnier and warmer.
 - **Zooming every two to four seconds.** Common retention advice ([Opus][opustips]), but it works against holding a pause.
 - **Sensory-overload editing.** It is a real 2026 style ([Opus][opus26]). It is also the opposite of wholesome.
 - **Bouncing word-by-word captions.** The 2026 move is towards fewer effects ([Joyspace][joyspace]), so these captions just appear.

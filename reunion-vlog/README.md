@@ -1,6 +1,6 @@
 # Reunion vlog
 
-A 95-second vertical vlog of a day out after five years apart. This folder holds the edit itself (as code) and the
+A vertical vlog (2 min 23 s) of a day out after five years apart. This folder holds the edit itself (as code) and the
 research behind it.
 
 **The footage, photos, transcripts and finished video are deliberately not here**, because this repository is public.
@@ -11,6 +11,8 @@ research behind it.
 - No emojis, no stock meme sounds, no voice effects, no sparkle or shake transitions.
 - The jokes are the ones that happened. On-screen text states a fact or repeats what was said; it never explains a joke.
 - Music stops when something funny happens, and starts again on the next beat.
+- Let it breathe. Whole takes play out, pauses included, with slow camera glides instead of jump cuts. The first version was
+  95 seconds and 57 shots; this one is 143 seconds and 32.
 - Zoom only on a punchline.
 - One caption colour per person, sampled from what each was wearing. Italic text is the narrator.
 - Mistakes stay in: blinks, blur, the wrong candle.
@@ -22,16 +24,16 @@ The reasons for these, with links, are in [research.md](research.md).
 | Time | Section | Joke |
 |---|---|---|
 | 0:00 | Candle test | The answer is printed on the box the whole time |
-| 0:09 | Breakfast, four photos | Attempts one to four at a nice photo |
-| 0:16 | Supermarket | "we could have gone anywhere" |
-| 0:20 | Bedsheet review | Zero is not possible, so it gets a one |
-| 0:32 | Packaging photo | "I don't feel represented" |
-| 0:37 | Water bottle | Koala |
-| 0:44 | Bucket | Ice bucket challenge |
-| 0:51 | The lid | A full minute, shown with the real clip time |
-| 0:57 | Candle test, reversed | Same trap, other person |
-| 1:12 | Pizza | "tell them what it's named" / "delicioso" |
-| 1:26 | Goodbye | Slower, guitar, one last photo |
+| 0:10 | Breakfast, four photos | Attempts one to four at a nice photo |
+| 0:21 | Supermarket | "we could have gone anywhere" |
+| 0:28 | Bedsheet review | Zero is not possible, so it gets a one |
+| 0:44 | Packaging photo | "I don't feel represented" |
+| 0:50 | Water bottle | Koala, in one take |
+| 1:02 | Bucket | The long wait before "ice bucket challenge" |
+| 1:13 | The lid | A full minute, shown with the real clip time |
+| 1:23 | Candle test, reversed | Same trap, other person |
+| 1:44 | Pizza | "tell them what it's named" / "delicioso" |
+| 2:07 | Goodbye | Slower, guitar, one last photo |
 
 ## Files
 

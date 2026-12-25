@@ -16,7 +16,7 @@ def audio():
     for s in S:
         if "in" not in s or s.get("mute"): continue
         x=voice(s["src"]); lead,tail=s.get("alead",0),s.get("atail",0); sp=s.get("speed",1)
-        a=int((s["in"]-lead)*SR); n=int((s["dur"]*sp+lead+tail)*SR); c=np.array(x[max(0,a):a+n]); c=soft(c*s.get("gain",1))
+        a=int((s.get("ain",s["in"])-lead)*SR); n=int((s["dur"]*sp+lead+tail)*SR); c=np.array(x[max(0,a):a+n]); c=soft(c*(np.interp(np.arange(len(c))/SR,*zip(*s["genv"]))[:,None] if "genv" in s else s.get("gain",1)))
         if len(c)<200: continue
         c=fade(c,.012,.018); o=int((s["t0"]-lead)*SR); o=max(0,o); c=c[:N-o]; v[o:o+len(c)]+=c
     def stem(c,parts): 

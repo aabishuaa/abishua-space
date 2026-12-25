@@ -122,7 +122,7 @@ def render_shot(args):
 def render_video(shots,out,workers=4):
     d=f"{ROOT}/cache"; os.makedirs(d,exist_ok=True); eng=open(__file__,"rb").read(); jobs=[]
     for i,s in enumerate(shots):
-        k=json.dumps({a:b for a,b in s.items() if a not in("a","gain","name","mute","alead","atail")},sort_keys=True,default=str).encode()+str(Q).encode()
+        k=json.dumps({a:b for a,b in s.items() if a not in("a","gain","name","mute","alead","atail","genv","ain")},sort_keys=True,default=str).encode()+str(Q).encode()
         jobs.append((i,s,f"{d}/{hashlib.md5(k+eng).hexdigest()}.mp4"))
     with ProcessPoolExecutor(workers) as ex: files=list(ex.map(render_shot,jobs))
     lst=out+".txt"; open(lst,"w").write("".join(f"file '{f}'\n" for f in files))
