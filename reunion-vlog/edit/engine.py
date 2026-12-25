@@ -1,6 +1,6 @@
 """Tiny frame-accurate video editor: shots -> frames -> mp4, plus a sample-accurate audio mix."""
 import subprocess, json, hashlib, os, sys
-import numpy as np, cv2
+import numpy as np, cv2, math, icons
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 from concurrent.futures import ProcessPoolExecutor
 Q=float(os.environ.get("VLOG_SCALE","1"))   # 0.5 = quick draft
@@ -79,6 +79,46 @@ def PROBE(path):
     o=subprocess.check_output(["ffprobe","-v","error","-select_streams","v","-show_entries","stream=width,height","-of","csv=p=0",path]).decode().strip().split(",")
     return int(o[0]),int(o[1])
 def nframes(s): return int(round(s["dur"]*FPS))
+def view(shape,cx,cy,z,ow,oh):
+    """same maths as crop(): scale and top-left corner, so a drawing can stick to the picture"""
+    sh,sw=shape[:2]; s=max(ow/sw,oh/sh)*z; vw,vh=ow/s,oh/s
+    return s,min(max(cx*sw-vw/2,0),sw-vw),min(max(cy*sh-vh/2,0),sh-vh)
+def rot(L,deg,k=1.0):
+    h,w=L.shape[:2]; D=int(math.hypot(h,w)*k)+2; M=cv2.getRotationMatrix2D((w/2,h/2),deg,k); M[0,2]+=D/2-w/2; M[1,2]+=D/2-h/2
+    return cv2.warpAffine(L,M,(D,D),flags=cv2.INTER_AREA if k<1 else cv2.INTER_LINEAR)
+def paste(fr,L,cx,cy,a=1.0):
+    h,w=L.shape[:2]; x,y=int(round(cx-w/2)),int(round(cy-h/2)); x0,y0=max(0,x),max(0,y); x1,y1=min(W,x+w),min(H,y+h)
+    if x1<=x0 or y1<=y0: return
+    q=L[y0-y:y1-y,x0-x:x1-x].astype(np.float32); al=q[...,3:]*(a/255); t=fr[y0:y1,x0:x1]; fr[y0:y1,x0:x1]=(t*(1-al)+q[...,2::-1]*al).astype(np.uint8)
+def picture(spec):
+    """square crop for a little instant photo: 'P7350.jpg' or ('IMG_7373',seconds), centre and width as fractions"""
+    src,t,cx,cy,fr=spec
+    if src.endswith(".jpg"): im=cv2.imread(f"{ROOT}/src/{src}")
+    else: im=next(iter(reader(f"{ROOT}/norm/{src}.mkv",t,1,1)))
+    h,w=im.shape[:2]; d=int(min(h,w)*fr); x=int(min(max(cx*w-d/2,0),w-d)); y=int(min(max(cy*h-d/2,0),h-d))
+    return grade(np.ascontiguousarray(im[y:y+d,x:x+d]))
+def prep_stickers(s):
+    out=[]
+    for c in s.get("stk",[]):
+        size=int(c["s"]*Q); r0=c.get("r",0)
+        if "pic" in c: b=icons.polaroid(picture(c["pic"]),size); V=[rot(b,r0+d) for d in (0,.7,-.5)]
+        else: V=[rot(icons.sticker(c["i"],size,k),r0+d) for k,d in enumerate((0,1.6,-1.3))]
+        out.append((c,V))
+    return out
+def draw_stickers(fr,stk,t,s,shape):
+    for c,V in stk:
+        a,b=c["t"]
+        if not a<=t<b: continue
+        u=t-a; L=V[int(t*(3 if "pic" in c else 5))%3]; k=1.0; al=1.0
+        if c.get("pop",1) and u<.24: p=min(1,(u+1/FPS)/.24); k=max(.15,1+2.7*(p-1)**3+1.7*(p-1)**2); al=min(1,p*2.5)
+        if c.get("out",0) and b-t<.12: k*=max(.2,(b-t)/.12)
+        x,y=c["x"],c["y"]
+        if "fall" in c: vx,vy,g=c["fall"]; x+=vx*u; y+=vy*u+.5*g*u*u
+        if "sway" in c: x+=c["sway"]*math.sin(u*2.6); y+=c["sway"]*.45*math.sin(u*5.2)
+        if "cam" in c:      # x,y,size were measured on the picture at time `cam`; follow the zoom from there
+            z0,x0,y0=view(shape,*kf(s["kf"],c["cam"]),1080,1920); z1,x1,y1=view(shape,*kf(s["kf"],t),1080,1920); x=((x/z0+x0)-x1)*z1; y=((y/z0+y0)-y1)*z1; k*=z1/z0
+        if abs(k-1)>.004: L=cv2.resize(L,None,fx=k,fy=k,interpolation=cv2.INTER_LINEAR)
+        paste(fr,L,x*Q,y*Q,al)
 def render_shot(args):
     i,s,out=args
     if os.path.exists(out): return out
@@ -101,7 +141,7 @@ def render_shot(args):
                     fz=f.copy() if fz is None else fz; yield fz
                 else: yield f
         frames=gen()
-    cache=None
+    stk=prep_stickers(s)
     for k,f in enumerate(frames):
         t=k/FPS
         if s.get('flip'): f=cv2.flip(f,1)
@@ -114,13 +154,14 @@ def render_shot(args):
         elif mode=="box":          # landscape shot kept whole-ish inside the vertical frame
             bh=int(s.get("bh",1350)*Q); y0=int(s.get("by",285)*Q)
             fr=np.full((H,W,3),(14,12,12),np.uint8); fr[y0:y0+bh]=grade(crop(f,*kf(s.get("kf",[(0,.5,.5,1)]),t),W,bh),s.get("warm",0))
+        if stk: draw_stickers(fr,stk,t,s,f.shape)
         for t0,t1,L,fd in layers:
             if t0<=t<t1: blend(fr,L,1 if not fd else min(1,(t-t0)/fd,(t1-t)/fd+.02))
         if s.get("fadeout") and t>s["dur"]-s["fadeout"]: fr=(fr*max(0,(s["dur"]-t)/s["fadeout"])).astype(np.uint8)
         enc.stdin.write(fr.tobytes())
     enc.stdin.close(); enc.wait(); os.rename(out+".tmp",out); return out
 def render_video(shots,out,workers=4):
-    d=f"{ROOT}/cache"; os.makedirs(d,exist_ok=True); eng=open(__file__,"rb").read(); jobs=[]
+    d=f"{ROOT}/cache"; os.makedirs(d,exist_ok=True); eng=open(__file__,"rb").read()+open(icons.__file__,"rb").read(); jobs=[]
     for i,s in enumerate(shots):
         k=json.dumps({a:b for a,b in s.items() if a not in("a","gain","name","mute","alead","atail","genv","ain")},sort_keys=True,default=str).encode()+str(Q).encode()
         jobs.append((i,s,f"{d}/{hashlib.md5(k+eng).hexdigest()}.mp4"))

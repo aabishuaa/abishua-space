@@ -14,6 +14,8 @@ research behind it.
 - Let it breathe. Whole takes play out, pauses included, with slow camera glides instead of jump cuts. The first version was
   95 seconds and 57 shots; this one is 143 seconds and 32.
 - Zoom only on a punchline.
+- Stickers are drawn for this video, all in one ink-and-paper style. Each one belongs to the line being said, stays off
+  faces and captions, and goes when the line is over.
 - One caption colour per person, sampled from what each was wearing. Italic text is the narrator.
 - Mistakes stay in: blinks, blur, the wrong candle.
 
@@ -40,7 +42,8 @@ The reasons for these, with links, are in [research.md](research.md).
 | File | What it does |
 |---|---|
 | `edit/cut.py` | The edit: every shot, in-point, length, zoom, caption and music cue. Change this to change the video |
-| `edit/engine.py` | Draws frames: crop, zoom, colour, captions |
+| `edit/engine.py` | Draws frames: crop, zoom, colour, stickers, captions |
+| `edit/icons.py` | The hand-drawn sticker set and the little instant-photo frames. `python icons.py sheet.png` shows them all |
 | `edit/build.py` | Mixes the sound and renders the video |
 | `edit/music.py` | Writes the original soundtrack (92 bpm) and plays it with a free sound bank |
 | `edit/review.py` | Makes contact sheets for checking a draft |

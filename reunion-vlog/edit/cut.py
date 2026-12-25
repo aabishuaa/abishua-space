@@ -66,7 +66,39 @@ shot("P7382.jpg",None,B*4,photo=1,con=.4,name="end0",kf=[(0,.5,.42,1.1),(B*4,.5,
 shot("IMG_7383",45.12,B*3,name="end1",**X,kf=[(0,.2,.5,1.0)])
 shot("P7359.jpg",None,B*4,photo=1,con=.4,kf=[(0,.5,.5,1.05),(B*4,.5,.48,1.10,"lin")])
 shot("IMG_7362",17.33,B*3,name="lol",gain=.5,**X,kf=[(0,.70,.5,1.0)])
-shot("Pselfie.jpg",None,B*10,photo=1,con=.4,name="last",**X,kf=[(0,.67,.5,1.0),(B*10,.67,.5,1.07,"lin")],fadeout=1.2,text=[note(B*2,B*10,"not waiting another 5 years",y=1540,size=92,fade=.5)])
+shot("Pselfie.jpg",None,B*10,photo=1,con=.4,name="last",mode="box",bh=960,by=510,flip=1,kf=[(0,.67,.5,1.0),(B*10,.67,.5,1.07,"lin")],fadeout=1.2,text=[note(B*2,B*10,"not waiting another 5 years",y=1550,size=92,fade=.5)])
+# 12. stickers and little photos (x,y = centre on the 1080x1920 frame, s = size, r = tilt) ---
+def stick(shot_name,*items):
+    for s in S:
+        if s.get("name")==shot_name: s["stk"]=s.get("stk",[])+[dict(i) for i in items]; return
+    raise KeyError(shot_name)
+def ic(i,t0,t1,x,y,s,r=0,**k): return dict(i=i,t=(t0,t1),x=x,y=y,s=s,r=r,**k)
+def pic(src,at,cx,cy,w,t0,t1,x,y,s,r=0,**k): return dict(pic=(src,at,cx,cy,w),t=(t0,t1),x=x,y=y,s=s,r=r,**k)
+stick("ask",ic("apple",5.9,9,150,560,210,8),ic("cinnamon",6.25,9,925,560,220,-6))
+stick("label",ic("jasmine",.12,9,900,1180,270,8))
+stick("title",ic("calendar",.35,9,540,830,230,-5))
+stick("ph0",ic("camera",.3,9,900,930,190,-6))
+stick("ph1",ic("_cross",.45,9,745,1555,90,0)); stick("ph2",ic("_cross",.45,9,745,1555,90,8))
+stick("ph3",ic("_tick",.35,9,745,1550,95,0),*[pic(p,0,cx,cy,w,.65+.32*j,9,x,y,250,rr) for j,(p,cx,cy,w,x,y,rr) in enumerate([("P7350.jpg",.5,.42,.62,215,330,7),("P7326.jpg",.45,.44,.62,505,300,-4),("P7320.jpg",.42,.45,.8,800,335,6)])])
+TRIP=[("plane",190,425,185,6),("palm",540,415,190,-3),("mountain",890,425,185,4)]
+stick("higuys",*[ic(i,.15+.3*j,9,x,y,z,rr) for j,(i,x,y,z,rr) in enumerate(TRIP)])
+stick("super",*[ic(i,0,1.35,x,y,z,rr,pop=0,out=1) for i,x,y,z,rr in TRIP],ic("trolley",1.45,2.6,540,425,210,-4,out=1),ic("drop",2.8,4.2,345,262,95,-8,sway=4),ic("drop",2.95,4.2,735,262,95,8,sway=4))
+STARS=[(270+135*k,1400,125,(-5,4,-2,6,-4)[k]) for k in range(5)]
+stick("bed2",*[ic("star0",1.75+.13*k,9,*p) for k,p in enumerate(STARS)],ic("star1",6.5,9,*STARS[0]))
+stick("one",*[ic("star0",0,9,*p,pop=0) for p in STARS[1:]],ic("star1",0,9,*STARS[0],pop=0))
+stick("jam",ic("palm",.5,1.75,885,330,250,5,out=1))
+stick("repr",ic("_ring",.95,9,590,680,1180,0,cam=.62))
+stick("owala",ic("koala",4.75,6.6,185,480,270,-9,out=1),ic("koala",10.1,12,190,330,330,-9))
+stick("bucket",ic("ice",7.75,9.25,165,300,150,-10,out=1),ic("ice",8.0,9.25,915,300,150,9,out=1),*[ic("ice",9.75+.17*k,12,x,560,z,rr,fall=(vx,-260,2300),pop=0) for k,(x,z,rr,vx) in enumerate([(170,130,-12,70),(110,105,20,-20),(215,150,5,150),(150,115,-25,20),(190,135,14,105)])])
+LID=(845,1290,220,0)
+for n in (3,17,33,47,62): stick("lid%d"%n,ic("watch%d"%n,.0 if n>3 else .2,9,405,243,125,0,pop=int(n==3)))
+for n in (17,33,47): stick("lid%d"%n,ic("magnifier",.25 if n==17 else 0,9,*LID,sway=16,pop=int(n==17)))
+stick("turn",pic("IMG_7367",2.9,.5,.36,.95,.5,9,865,340,320,7))
+stick("nut",ic("tomato",6.15,10.4,165,640,235,-8,out=1),ic("nutmeg",9.15,10.4,915,640,235,8,out=1),ic("tomato",10.95,13,150,400,240,-8),ic("nutmeg",11.65,13,955,800,215,8))
+stick("actually",ic("apple",3.4,5.2,235,1300,230,-7,out=1),ic("cinnamon",3.75,5.2,470,1310,240,8,out=1))
+stick("pizza",ic("pizza",.9,5.6,890,385,215,9,out=1))
+stick("pep",ic("heart",3.1,5.4,905,455,170,10,out=1),ic("heart",3.4,5.4,770,400,115,-12,out=1),ic("heart",3.65,5.4,1000,590,95,16,out=1),ic("pizza",7.4,11,185,430,220,-8),ic("_cross",9.45,11,185,435,240,0))
+stick("last",*[pic(p,at,cx,cy,w,B*(1+j)-.05,99,150+260*j,350,248,rr) for j,(p,at,cx,cy,w,rr) in enumerate([("IMG_7319",3.0,.5,.30,.95,-5),("IMG_7373",10.4,.5,.42,.9,4),("IMG_7370",11.95,.5,.56,.95,-3),("P7382.jpg",0,.5,.42,.8,6)])],ic("_underline",B*3+.2,99,540,1668,880,0))
 t=0; T={}
 for s in S:
     s["t0"]=t; t+=s["dur"]

@@ -32,7 +32,7 @@ The summaries also blended several pages together, so each link is the closest m
 - **Zooming every two to four seconds.** Common retention advice ([Opus][opustips]), but it works against holding a pause.
 - **Sensory-overload editing.** It is a real 2026 style ([Opus][opus26]). It is also the opposite of wholesome.
 - **Bouncing word-by-word captions.** The 2026 move is towards fewer effects ([Joyspace][joyspace]), so these captions just appear.
-- **Emojis.** By request.
+- **Emojis.** By request. Small drawn stickers were added later, also by request; they are original drawings, not emoji or stock packs.
 
 ## Caption safe area
 
