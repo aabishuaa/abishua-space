@@ -1,0 +1,14 @@
+# This repository is public. Footage, photos, audio, transcripts and renders stay out of it.
+*.mov
+*.mp4
+*.mkv
+*.wav
+*.m4a
+*.jpg
+*.jpeg
+*.png
+*.npy
+*.ttf
+*.json
+*.txt
+__pycache__/
